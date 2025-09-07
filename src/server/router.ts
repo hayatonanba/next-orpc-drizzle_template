@@ -1,5 +1,5 @@
 import { os } from '@orpc/server'
-import { db } from './db/client'
+import { db } from '../orpc/client'
 import { posts } from './db/schema'
 import {
   insertPostSchema,

@@ -1,9 +1,9 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { createORPCClient } from '@orpc/client'
 import type { RouterClient } from '@orpc/server'
-import { router } from '@/server/router'
-import { link } from '@/lib/orpc'
+import type { router } from '@/server/router'
+import { link } from '@/orpc/orpc'
 
 const client: RouterClient<typeof router> = createORPCClient(link)
 
@@ -44,7 +44,7 @@ export default function Home() {
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
-        <button onClick={handleSubmit}>Publish</button>
+        <button type='submit' onClick={handleSubmit}>Publish</button>
       </section>
 
       {/* 投稿一覧 */}
